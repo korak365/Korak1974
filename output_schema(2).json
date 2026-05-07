@@ -1,0 +1,26 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Output schema of the Product Digital Twin Scraper",
+    "properties": {
+        "overview": {
+            "type": "string",
+            "title": "All Products Overview",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+        },
+        "specifications": {
+            "type": "string",
+            "title": "Technical Specifications",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=specifications"
+        },
+        "documents": {
+            "type": "string",
+            "title": "Manuals & Datasheets",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=documents"
+        },
+        "fullTwinRecords": {
+            "type": "string",
+            "title": "Full Digital Twin Records",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=fullTwinRecords"
+        }
+    }
+}

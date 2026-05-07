@@ -1,0 +1,94 @@
+{
+    "title": "Input schema of the Product Digital Twin Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "startUrls": {
+            "title": "Start URLs",
+            "type": "array",
+            "description": "Product page URLs or manufacturer catalogue pages to begin crawling. Can be individual product pages, search results, or sitemap URLs.",
+            "editor": "requestListSources",
+            "prefill": [
+                { "url": "https://www.grainger.com/search?searchQuery=industrial+motor" },
+                { "url": "https://www.mcmaster.com/#motors" }
+            ]
+        },
+        "manufacturers": {
+            "title": "Manufacturer Domains to Crawl",
+            "type": "array",
+            "description": "Official manufacturer website domains to crawl for product specs and manuals. Crawler stays within these domains.",
+            "editor": "stringList",
+            "prefill": [
+                "siemens.com",
+                "abb.com",
+                "schneider-electric.com",
+                "rockwellautomation.com",
+                "emerson.com"
+            ]
+        },
+        "equipmentCategories": {
+            "title": "Equipment Categories",
+            "type": "array",
+            "description": "Types of industrial equipment to target when crawling catalogue pages.",
+            "editor": "stringList",
+            "prefill": [
+                "electric motors",
+                "PLCs",
+                "variable frequency drives",
+                "sensors",
+                "pneumatic cylinders",
+                "industrial valves",
+                "pumps",
+                "circuit breakers"
+            ]
+        },
+        "extractDocuments": {
+            "title": "Extract Document Links (PDFs, CAD, etc.)",
+            "type": "boolean",
+            "description": "If true, finds and records links to datasheets, manuals, CAD drawings, certificates, and other downloadable documents.",
+            "default": true
+        },
+        "downloadDocuments": {
+            "title": "Download Documents to Key-Value Store",
+            "type": "boolean",
+            "description": "If true, downloads PDF manuals and datasheets and saves them to the Actor key-value store. WARNING: can consume significant storage for large catalogues.",
+            "default": false
+        },
+        "maxDepth": {
+            "title": "Max Crawl Depth",
+            "type": "integer",
+            "description": "Maximum link depth from the start URL. Depth 1 = only the start pages, depth 2 = start pages + one level of links, etc.",
+            "default": 3
+        },
+        "maxRequestsPerCrawl": {
+            "title": "Max Requests per Crawl",
+            "type": "integer",
+            "description": "Maximum total HTTP requests per run.",
+            "default": 500
+        },
+        "maxProductsPerDomain": {
+            "title": "Max Products per Domain",
+            "type": "integer",
+            "description": "Maximum number of product records to collect from each manufacturer domain.",
+            "default": 100
+        },
+        "specExtractionMode": {
+            "title": "Spec Extraction Mode",
+            "type": "string",
+            "description": "Controls how aggressively specs are extracted. 'standard' uses common HTML patterns. 'deep' also parses tables, definition lists, and structured data. 'full' additionally attempts to parse inline JSON-LD and microdata.",
+            "editor": "select",
+            "enum": ["standard", "deep", "full"],
+            "default": "deep"
+        },
+        "proxyConfiguration": {
+            "title": "Proxy Configuration",
+            "type": "object",
+            "description": "Proxy settings. Residential proxies recommended for manufacturer sites with bot protection.",
+            "editor": "proxy",
+            "prefill": {
+                "useApifyProxy": true
+            }
+        }
+    },
+    "required": []
+}

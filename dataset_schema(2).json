@@ -1,0 +1,121 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Products Overview",
+            "transformation": {
+                "fields": [
+                    "manufacturer", "productName", "modelNumber", "partNumber",
+                    "category", "subcategory", "specCount", "documentCount",
+                    "hasManual", "hasDatasheet", "hasCAD", "hasCertificates",
+                    "sourceUrl", "scrapedAt"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "manufacturer": { "label": "Manufacturer", "format": "text" },
+                    "productName": { "label": "Product Name", "format": "text" },
+                    "modelNumber": { "label": "Model Number", "format": "text" },
+                    "partNumber": { "label": "Part Number", "format": "text" },
+                    "category": { "label": "Category", "format": "text" },
+                    "subcategory": { "label": "Subcategory", "format": "text" },
+                    "specCount": { "label": "# Specs", "format": "number" },
+                    "documentCount": { "label": "# Documents", "format": "number" },
+                    "hasManual": { "label": "Manual", "format": "boolean" },
+                    "hasDatasheet": { "label": "Datasheet", "format": "boolean" },
+                    "hasCAD": { "label": "CAD File", "format": "boolean" },
+                    "hasCertificates": { "label": "Certs", "format": "boolean" },
+                    "sourceUrl": { "label": "Source URL", "format": "link" },
+                    "scrapedAt": { "label": "Scraped At", "format": "date" }
+                }
+            }
+        },
+        "specifications": {
+            "title": "Technical Specifications",
+            "transformation": {
+                "fields": [
+                    "manufacturer", "productName", "modelNumber",
+                    "specifications", "electricalSpecs", "mechanicalSpecs",
+                    "environmentalSpecs", "performanceSpecs", "dimensions",
+                    "weight", "materials", "standards", "scrapedAt"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "manufacturer": { "label": "Manufacturer", "format": "text" },
+                    "productName": { "label": "Product Name", "format": "text" },
+                    "modelNumber": { "label": "Model Number", "format": "text" },
+                    "specifications": { "label": "All Specs (raw)", "format": "object" },
+                    "electricalSpecs": { "label": "Electrical", "format": "object" },
+                    "mechanicalSpecs": { "label": "Mechanical", "format": "object" },
+                    "environmentalSpecs": { "label": "Environmental", "format": "object" },
+                    "performanceSpecs": { "label": "Performance", "format": "object" },
+                    "dimensions": { "label": "Dimensions", "format": "object" },
+                    "weight": { "label": "Weight", "format": "text" },
+                    "materials": { "label": "Materials", "format": "array" },
+                    "standards": { "label": "Standards / Compliance", "format": "array" },
+                    "scrapedAt": { "label": "Scraped At", "format": "date" }
+                }
+            }
+        },
+        "documents": {
+            "title": "Manuals & Datasheets",
+            "transformation": {
+                "fields": [
+                    "manufacturer", "productName", "modelNumber",
+                    "documentType", "documentTitle", "documentUrl",
+                    "documentLanguage", "documentSizeKb", "documentFormat",
+                    "kvStoreKey", "scrapedAt"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "manufacturer": { "label": "Manufacturer", "format": "text" },
+                    "productName": { "label": "Product Name", "format": "text" },
+                    "modelNumber": { "label": "Model Number", "format": "text" },
+                    "documentType": { "label": "Type", "format": "text" },
+                    "documentTitle": { "label": "Document Title", "format": "text" },
+                    "documentUrl": { "label": "Download URL", "format": "link" },
+                    "documentLanguage": { "label": "Language", "format": "text" },
+                    "documentSizeKb": { "label": "Size (KB)", "format": "number" },
+                    "documentFormat": { "label": "Format", "format": "text" },
+                    "kvStoreKey": { "label": "KV Store Key", "format": "text" },
+                    "scrapedAt": { "label": "Scraped At", "format": "date" }
+                }
+            }
+        },
+        "fullTwinRecords": {
+            "title": "Full Digital Twin Records",
+            "transformation": {
+                "fields": [
+                    "manufacturer", "productName", "modelNumber", "partNumber",
+                    "category", "description", "specifications", "documents",
+                    "images", "relatedProducts", "replacementParts",
+                    "sourceUrl", "scrapedAt"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "manufacturer": { "label": "Manufacturer", "format": "text" },
+                    "productName": { "label": "Product Name", "format": "text" },
+                    "modelNumber": { "label": "Model Number", "format": "text" },
+                    "partNumber": { "label": "Part Number", "format": "text" },
+                    "category": { "label": "Category", "format": "text" },
+                    "description": { "label": "Description", "format": "text" },
+                    "specifications": { "label": "Specifications", "format": "object" },
+                    "documents": { "label": "Documents", "format": "array" },
+                    "images": { "label": "Images", "format": "array" },
+                    "relatedProducts": { "label": "Related Products", "format": "array" },
+                    "replacementParts": { "label": "Replacement Parts", "format": "array" },
+                    "sourceUrl": { "label": "Source URL", "format": "link" },
+                    "scrapedAt": { "label": "Scraped At", "format": "date" }
+                }
+            }
+        }
+    }
+}
